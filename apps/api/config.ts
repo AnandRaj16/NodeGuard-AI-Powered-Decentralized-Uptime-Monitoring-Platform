@@ -1,0 +1,11 @@
+
+export const JWT_PUBLIC_KEY = process.env.JWT_PUBLIC_KEY || `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtoApJ+l+p+H8jl0G3Jhc
++/idWyZQJGj/M/mJ+ecUJMgHKlfJR7UjG2qMXDXFnqRNby6euTtV+iKZQXkaFv5v
+9peg+Ryk7fEC0gHkIxjGdiofTTWDAWdm/6Vpefr4NUKTyJI9aWey0Q9LvD7/TONO
+wFkLaZl3prJgSpqAUo+bpvuouuJChBwQqli2bwMmrOr+iWlJQh6seG/3Csz8pcys
+t6MEYHc8T/33yR5QxyEpHu5qSi0a0AIK9WtmFlYkZ5edqI06dC/mezduyHTNx1Wh
+8jFHgvjNBWUcIZdEq2QPVYEhzk2c3BuZNusADxnOmMPJH80ipR+90TgeNq4MyVt4
+cwIDAQAB
+-----END PUBLIC KEY-----
+`;
