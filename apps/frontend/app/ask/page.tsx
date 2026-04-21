@@ -45,8 +45,8 @@ export default function AskPage() {
             <SignedOut>
                 <div className="flex min-h-[70vh] flex-col items-center justify-center gap-4 px-6 text-center">
                     <AskIcon size={40} />
-                    <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">Sign in to use Ask</h1>
-                    <p className="max-w-md text-sm text-slate-500 dark:text-slate-400">
+                    <h1 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-50">Sign in to use Ask</h1>
+                    <p className="max-w-md text-sm text-zinc-500 dark:text-zinc-400">
                         The AI assistant needs to know which monitors belong to you before it can answer.
                     </p>
                     <SignInButton mode="modal" forceRedirectUrl="/ask" signUpForceRedirectUrl="/ask">
@@ -60,12 +60,12 @@ export default function AskPage() {
             <SignedIn>
                 <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-3xl flex-col px-4 pb-40 pt-6">
                     <header className="mb-6 flex items-center gap-3">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-violet-100 dark:bg-slate-900 dark:ring-slate-800">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-[#17171C]">
                             <AskIcon size={22} />
                         </span>
                         <div>
-                            <h1 className="text-xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">Ask</h1>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <h1 className="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Ask</h1>
+                            <p className="text-xs text-zinc-500 dark:text-zinc-400">
                                 Chat with your uptime data. Summarize, diagnose, and ask anything about the app.
                             </p>
                         </div>
@@ -77,12 +77,12 @@ export default function AskPage() {
                                 <button
                                     key={s.label}
                                     onClick={() => submit(s.prompt)}
-                                    className="group flex items-start gap-3 rounded-xl border border-violet-100 bg-white p-4 text-left shadow-sm transition hover:border-violet-300 hover:shadow-md dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-600"
+                                    className="group flex items-start gap-3 rounded-xl border border-zinc-200 bg-white p-4 text-left transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-[#17171C] dark:hover:border-zinc-700"
                                 >
                                     <Sparkles className="mt-0.5 h-4 w-4 flex-shrink-0 text-violet-500 transition group-hover:text-violet-600 dark:text-violet-400 dark:group-hover:text-violet-300" />
                                     <div>
-                                        <div className="text-sm font-medium text-slate-900 dark:text-slate-100">{s.label}</div>
-                                        <div className="mt-0.5 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{s.prompt}</div>
+                                        <div className="text-sm font-medium text-zinc-900 dark:text-zinc-50">{s.label}</div>
+                                        <div className="mt-0.5 line-clamp-2 text-xs text-zinc-500 dark:text-zinc-400">{s.prompt}</div>
                                     </div>
                                 </button>
                             ))}
@@ -95,7 +95,7 @@ export default function AskPage() {
                         ))}
 
                         {isStreaming && messages[messages.length - 1]?.role !== "assistant" && (
-                            <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
                                 <Loader2 className="h-4 w-4 animate-spin" />
                                 Thinking…
                             </div>
@@ -112,7 +112,7 @@ export default function AskPage() {
                     </div>
 
                     {/* Composer */}
-                    <div className="fixed inset-x-0 bottom-0 border-t border-violet-100 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+                    <div className="fixed inset-x-0 bottom-0 border-t border-zinc-200 bg-[#FAFAF9]/90 backdrop-blur dark:border-zinc-800 dark:bg-[#0A0A0B]/90">
                         <form
                             onSubmit={(e) => {
                                 e.preventDefault();
@@ -131,13 +131,13 @@ export default function AskPage() {
                                 }}
                                 rows={1}
                                 placeholder="Ask about your monitors, incidents, or anything about the app…"
-                                className="max-h-48 min-h-[44px] flex-1 resize-none rounded-xl border border-violet-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-violet-500 dark:focus:ring-violet-500/20"
+                                className="max-h-48 min-h-[44px] flex-1 resize-none rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-100 dark:border-zinc-700 dark:bg-[#17171C] dark:text-zinc-100 dark:placeholder-zinc-500 dark:focus:border-violet-500 dark:focus:ring-violet-500/20"
                             />
                             <button
                                 type="submit"
                                 disabled={isStreaming || !input.trim()}
                                 aria-label="Send"
-                                className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-600 text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:bg-slate-300 dark:disabled:bg-slate-700"
+                                className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-600 text-white shadow-sm transition hover:bg-violet-700 disabled:cursor-not-allowed disabled:bg-zinc-300 dark:disabled:bg-zinc-700"
                             >
                                 {isStreaming ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-4 w-4" />}
                             </button>
@@ -160,7 +160,7 @@ function MessageBubble({ message }: { message: UIMessage }) {
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                     isUser
                         ? "bg-violet-600 text-white"
-                        : "border border-violet-100 bg-white text-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+                        : "border border-zinc-200 bg-white text-zinc-800 dark:border-zinc-800 dark:bg-[#17171C] dark:text-zinc-200"
                 }`}
             >
                 {message.parts.map((part, i) => {
@@ -177,11 +177,11 @@ function MessageBubble({ message }: { message: UIMessage }) {
                         return (
                             <div
                                 key={i}
-                                className="my-2 flex items-center gap-2 rounded-md border border-violet-100 bg-violet-50/70 px-2.5 py-1.5 text-xs text-violet-700 dark:border-violet-500/20 dark:bg-violet-500/10 dark:text-violet-300"
+                                className="my-2 flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300"
                             >
-                                <Wrench className="h-3 w-3" />
+                                <Wrench className="h-3 w-3 text-violet-500 dark:text-violet-400" />
                                 <span>
-                                    Called <code className="font-mono text-violet-900 dark:text-violet-200">{toolName}</code>
+                                    Called <code className="font-mono text-zinc-900 dark:text-zinc-100">{toolName}</code>
                                     {state && state !== "output-available" ? ` · ${state}` : ""}
                                 </span>
                             </div>

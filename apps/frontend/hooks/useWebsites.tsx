@@ -19,6 +19,7 @@ export function useWebsites() {
     const { getToken } = useAuth();
     const [websites, setWebsites] = useState<Website[]>([]);
     const [error, setError] = useState<string | null>(null);
+    const [isInitialLoading, setIsInitialLoading] = useState(true);
 
     async function refreshWebsites() {    
         try {
@@ -34,6 +35,8 @@ export function useWebsites() {
         } catch (err) {
             console.error("Failed to fetch websites", err);
             setError("Could not reach API service. Check that API is running.");
+        } finally {
+            setIsInitialLoading(false);
         }
     }
 
@@ -47,6 +50,6 @@ export function useWebsites() {
         return () => clearInterval(interval);
     }, []);
 
-    return { websites, refreshWebsites, error };
+    return { websites, refreshWebsites, error, isInitialLoading };
 
 }

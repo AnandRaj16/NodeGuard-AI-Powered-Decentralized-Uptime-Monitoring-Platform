@@ -121,3 +121,21 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Live status heartbeat — used on "up" status dots.
+   A soft, slow pulse (~2.2s) that signals the monitor is alive without
+   the frantic feel of Tailwind's default animate-ping. */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  60% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}

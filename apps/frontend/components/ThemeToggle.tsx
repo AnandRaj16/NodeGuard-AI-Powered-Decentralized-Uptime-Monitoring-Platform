@@ -23,7 +23,7 @@ export function ThemeToggle() {
             type="button"
             onClick={toggle}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-violet-200 bg-white text-slate-600 shadow-sm transition hover:border-violet-300 hover:text-violet-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-500 dark:hover:text-violet-300"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-[#1C1C22] dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-zinc-50"
         >
             {/* Render a neutral icon on the server to avoid hydration mismatch,
                 then swap to the correct one once mounted. */}
