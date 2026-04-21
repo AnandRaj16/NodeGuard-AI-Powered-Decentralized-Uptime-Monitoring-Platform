@@ -28,14 +28,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <ClerkProvider>
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <ThemeProvider defaultTheme="dark" attribute="class" forcedTheme="dark">
-            <Appbar />
-            {children}
+          <ThemeProvider defaultTheme="system" enableSystem attribute="class">
+            <div className="min-h-screen bg-[#F6F4FD] text-slate-900 dark:bg-[#0B0B14] dark:text-slate-100">
+              <Appbar />
+              {children}
+            </div>
           </ThemeProvider>
         </body>
       </ClerkProvider>
