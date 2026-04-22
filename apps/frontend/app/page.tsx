@@ -2,7 +2,7 @@
 import React from 'react';
 import { Bell, Clock, Server, ArrowRight, Check } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { SignedIn, SignedOut, SignInButton } from '@clerk/nextjs';
+import { SignedIn, SignedOut, SignInButton, SignUpButton } from '@clerk/nextjs';
 import { LogoMark } from '@/components/LogoMark';
 
 function App() {
@@ -92,7 +92,9 @@ function App() {
           <div className="grid gap-6 md:grid-cols-3">
             <PricingCard
               title="Starter"
-              price="29"
+              price="199"
+              currency="₹"
+              planSlug="starter"
               features={[
                 "10 monitors",
                 "1-minute checks",
@@ -103,7 +105,9 @@ function App() {
             />
             <PricingCard
               title="Professional"
-              price="79"
+              price="499"
+              currency="₹"
+              planSlug="pro"
               featured={true}
               features={[
                 "50 monitors",
@@ -116,7 +120,9 @@ function App() {
             />
             <PricingCard
               title="Enterprise"
-              price="199"
+              price="1,499"
+              currency="₹"
+              planSlug="business"
               features={[
                 "Unlimited monitors",
                 "15-second checks",
@@ -198,14 +204,26 @@ function FeatureCard({
 function PricingCard({
   title,
   price,
+  currency = "$",
   features,
+  planSlug,
   featured = false,
 }: {
   title: string;
   price: string;
+  currency?: string;
   features: string[];
+  planSlug: string;
   featured?: boolean;
 }) {
+  const router = useRouter();
+  const billingUrl = `/billing?plan=${planSlug}`;
+  const buttonClass = `mt-auto inline-flex h-11 w-full items-center justify-center rounded-lg text-sm font-medium transition ${
+    featured
+      ? 'bg-white text-violet-700 hover:bg-violet-50'
+      : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200'
+  }`;
+
   return (
     <div
       className={`flex h-full flex-col rounded-xl p-8 ${
@@ -223,7 +241,7 @@ function PricingCard({
         )}
       </div>
       <div className="mb-6">
-        <span className="text-4xl font-semibold tracking-tight">${price}</span>
+        <span className="text-4xl font-semibold tracking-tight">{currency}{price}</span>
         <span className={`text-sm ${featured ? 'text-violet-100' : 'text-zinc-500 dark:text-zinc-400'}`}>/month</span>
       </div>
       <ul className={`mb-8 space-y-3 ${featured ? 'text-violet-50' : 'text-zinc-600 dark:text-zinc-300'}`}>
@@ -234,15 +252,25 @@ function PricingCard({
           </li>
         ))}
       </ul>
-      <button
-        className={`mt-auto h-11 w-full rounded-lg text-sm font-medium transition ${
-          featured
-            ? 'bg-white text-violet-700 hover:bg-violet-50'
-            : 'bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200'
-        }`}
-      >
-        Get Started
-      </button>
+      {/* Get Started flow:
+          - Signed in  → jump straight to /billing with the plan pre-selected.
+          - Signed out → Clerk sign-up modal; on success, land on /billing with the plan. */}
+      <SignedIn>
+        <button type="button" onClick={() => router.push(billingUrl)} className={buttonClass}>
+          Get Started
+        </button>
+      </SignedIn>
+      <SignedOut>
+        <SignUpButton
+          mode="modal"
+          forceRedirectUrl={billingUrl}
+          signInForceRedirectUrl={billingUrl}
+        >
+          <button type="button" className={buttonClass}>
+            Get Started
+          </button>
+        </SignUpButton>
+      </SignedOut>
     </div>
   );
 }

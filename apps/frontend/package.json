@@ -14,6 +14,7 @@
     "@ai-sdk/react": "^3.0.170",
     "@clerk/nextjs": "^6.12.5",
     "@radix-ui/react-slot": "^1.1.2",
+    "@solana/web3.js": "^1.98.4",
     "ai": "^6.0.168",
     "axios": "^1.8.3",
     "class-variance-authority": "^0.7.1",

@@ -49,3 +49,130 @@ enum WebsiteStatus {
   Good
   Bad
 }
+
+// -----------------------------
+// Billing / Payments
+// -----------------------------
+
+model Plan {
+  id              String          @id @default(uuid())
+  // Human slug: "free" | "pro" | "business"
+  slug            String          @unique
+  name            String
+  // Price in the smallest unit of the currency (paise for INR, lamports for SOL).
+  priceInr        Int             // monthly price in paise
+  priceLamports   BigInt          // monthly price in lamports (1 SOL = 1e9)
+  maxMonitors     Int
+  features        String[]
+  subscriptions   Subscription[]
+  payments        Payment[]
+}
+
+model Subscription {
+  id              String              @id @default(uuid())
+  userId          String
+  planId          String
+  plan            Plan                @relation(fields: [planId], references: [id])
+  status          SubscriptionStatus  @default(active)
+  startedAt       DateTime            @default(now())
+  currentPeriodEnd DateTime
+  payments        Payment[]
+
+  @@index([userId])
+}
+
+model Payment {
+  id              String          @id @default(uuid())
+  userId          String
+  planId          String
+  plan            Plan            @relation(fields: [planId], references: [id])
+  subscriptionId  String?
+  subscription    Subscription?   @relation(fields: [subscriptionId], references: [id])
+
+  method          PaymentMethod
+  status          PaymentStatus   @default(created)
+
+  // Amount captured in the unit native to the method
+  // - razorpay: paise
+  // - crypto:   lamports
+  amount          BigInt
+  currency        String          // "INR" | "SOL"
+
+  // Gateway references
+  razorpayOrderId     String?     @unique
+  razorpayPaymentId   String?     @unique
+  razorpaySignature   String?
+
+  // Crypto references
+  cryptoTxSignature   String?     @unique
+  cryptoFromAddress   String?
+
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@index([userId])
+}
+
+enum PaymentMethod {
+  upi
+  card
+  crypto
+}
+
+enum PaymentStatus {
+  created
+  paid
+  failed
+}
+
+enum SubscriptionStatus {
+  active
+  cancelled
+  expired
+}
+
+// -----------------------------
+// Wallet (in-app credits)
+// -----------------------------
+// Users top up a dual-currency balance (INR via Razorpay, SOL via Phantom)
+// and can spend it to buy plans. Balances are stored in the smallest unit
+// of each currency: paise for INR, lamports for SOL.
+
+model Wallet {
+  id                String              @id @default(uuid())
+  userId            String              @unique
+  balanceInr        BigInt              @default(0)
+  balanceLamports   BigInt              @default(0)
+  // Phantom public key the user has linked (via signed message). Null until linked.
+  linkedSolAddress  String?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  transactions      WalletTransaction[]
+}
+
+model WalletTransaction {
+  id             String         @id @default(uuid())
+  walletId       String
+  wallet         Wallet         @relation(fields: [walletId], references: [id])
+  userId         String
+  type           WalletTxType
+  currency       String         // "INR" | "SOL"
+  // Absolute value. Direction is determined by `type` (topup = +, debit = -, refund = +).
+  amount         BigInt
+  // Post-transaction balance in the affected currency, for cheap ledger display.
+  balanceAfter   BigInt
+  method         PaymentMethod?  // upi | card | crypto (null for internal debits)
+  // Razorpay payment id, Solana signature, or subscription id — used for idempotency.
+  referenceId    String?         @unique
+  note           String?
+  createdAt      DateTime        @default(now())
+
+  @@index([walletId])
+  @@index([userId])
+}
+
+enum WalletTxType {
+  topup
+  debit
+  refund
+}

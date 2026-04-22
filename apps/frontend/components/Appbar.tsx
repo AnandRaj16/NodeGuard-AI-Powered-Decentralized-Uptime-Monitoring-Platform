@@ -8,7 +8,7 @@ import {
     UserButton,
   } from '@clerk/nextjs'
 import { useRouter } from 'next/navigation';
-import { CircleUser, UserPlus } from 'lucide-react';
+import { CircleUser, Crown, UserPlus, Wallet } from 'lucide-react';
 import { AskIcon } from './AskIcon';
 import { ThemeToggle } from './ThemeToggle';
 import { LogoMark } from './LogoMark';
@@ -47,6 +47,22 @@ export function Appbar() {
                         </SignUpButton>
                     </SignedOut>
                     <SignedIn>
+                        <button
+                            onClick={() => router.push('/billing')}
+                            aria-label="Upgrade plan"
+                            className="group relative hidden h-9 items-center gap-1.5 overflow-hidden rounded-full bg-gradient-to-b from-amber-300 to-amber-500 px-3.5 text-sm font-semibold text-amber-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_1px_2px_rgba(0,0,0,0.06),0_6px_16px_-6px_rgba(245,158,11,0.55)] ring-1 ring-amber-600/20 transition-all duration-200 hover:from-amber-200 hover:to-amber-400 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_1px_2px_rgba(0,0,0,0.06),0_8px_20px_-6px_rgba(245,158,11,0.7)] active:translate-y-px sm:inline-flex dark:from-amber-300 dark:to-amber-500 dark:text-amber-950 dark:ring-amber-400/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_1px_2px_rgba(0,0,0,0.4),0_8px_20px_-6px_rgba(245,158,11,0.45)]"
+                        >
+                            <Crown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" strokeWidth={2.5} />
+                            <span className="tracking-tight">Upgrade</span>
+                        </button>
+                        <button
+                            onClick={() => router.push('/wallet')}
+                            aria-label="Wallet"
+                            className="group hidden h-9 items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3.5 text-sm font-medium text-zinc-700 transition hover:border-zinc-300 hover:bg-zinc-50 sm:inline-flex dark:border-zinc-700 dark:bg-[#1C1C22] dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+                        >
+                            <Wallet className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+                            <span className="tracking-tight">Wallet</span>
+                        </button>
                         <button
                             onClick={() => router.push('/ask')}
                             aria-label="Ask AI"
